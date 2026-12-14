@@ -1,0 +1,17 @@
+{
+  "name": "CampusShare AI",
+  "short_name": "CampusShare",
+  "description": "Rathinam Technical Campus cross-department resource sharing network.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6F2FF",
+  "theme_color": "#7C3AED",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

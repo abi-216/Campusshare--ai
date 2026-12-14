@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CampusShare AI — Rathinam Technical Campus cross-department equipment and venue sharing network.">
+<meta name="theme-color" content="#7C3AED">
+<meta property="og:title" content="CampusShare AI">
+<meta property="og:description" content="Search, request, and share campus equipment and venues across departments.">
+<meta property="og:type" content="website">
+<title>CampusShare AI</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+[hidden]{display:none!important}
+body{margin:0}
+/* Layout: sticky top bar, tab strip, one working panel at a time; cards for matches, plain table for the catalogue. */
+:root{
+  --bg:#EDE4FD; --surface:#FFFFFF; --ink:#1D1530; --muted:#615775; --line:#D3C2F3;
+  --brand:#6D28D9; --brand-ink:#FFFFFF; --tint:#E4D6FC; --accent:#BE185D; --arm:#F9A8D4;
+  --ok:#1E7B4A; --ok-bg:#DDF0E4; --warn:#8A5A0B; --warn-bg:#F8EBCF; --bad:#A63A2A; --bad-bg:#F6DDD8;
+  --font-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-body:'Inter','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A0B35; --surface:#27144A; --ink:#EFE9FA; --muted:#B4A8CB; --line:#33284A;
+  --brand:#B794F6; --brand-ink:#1A0B33; --tint:#2B1F47; --accent:#F472B6;
+  --ok:#6FD39B; --ok-bg:#183425; --warn:#E5B567; --warn-bg:#3A2D12; --bad:#F09282; --bad-bg:#40201B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A0B35; --surface:#27144A; --ink:#EFE9FA; --muted:#B4A8CB; --line:#33284A;
+  --brand:#B794F6; --brand-ink:#1A0B33; --tint:#2B1F47; --accent:#F472B6;
+  --ok:#6FD39B; --ok-bg:#183425; --warn:#E5B567; --warn-bg:#3A2D12; --bad:#F09282; --bad-bg:#40201B; color-scheme:dark}
+/* colour themes: purple is the default set above; each block below swaps the tokens */
+:root[data-pal="green"]{--bg:#F1F4EF;--ink:#14261F;--muted:#586861;--line:#D8DFD7;--brand:#0F5E4A;--brand-ink:#FFFFFF;--tint:#E3EEE8;--accent:#B5700F;--arm:#F2C14E}
+@media (prefers-color-scheme: dark){:root[data-pal="green"]:not([data-theme="light"]){--bg:#0E1613;--surface:#16211D;--ink:#E5EEE8;--muted:#9CB0A6;--line:#2A3A34;--brand:#4CC3A0;--brand-ink:#0A1713;--tint:#1C2E27;--accent:#E8A04F;color-scheme:dark}}
+:root[data-pal="green"][data-theme="dark"]{--bg:#0E1613;--surface:#16211D;--ink:#E5EEE8;--muted:#9CB0A6;--line:#2A3A34;--brand:#4CC3A0;--brand-ink:#0A1713;--tint:#1C2E27;--accent:#E8A04F;color-scheme:dark}
+:root[data-pal="maroon"]{--bg:#F6F1EF;--ink:#2A1A1C;--muted:#6B5A5C;--line:#E3D8D8;--brand:#7A1F2B;--brand-ink:#FFFFFF;--tint:#F4E5E6;--accent:#B5700F;--arm:#F2C14E}
+@media (prefers-color-scheme: dark){:root[data-pal="maroon"]:not([data-theme="light"]){--bg:#170E10;--surface:#22151A;--ink:#F2E6E8;--muted:#BBA5A9;--line:#3B2A2F;--brand:#E58896;--brand-ink:#2A0A10;--tint:#34191F;--accent:#E5B84F;color-scheme:dark}}
+:root[data-pal="maroon"][data-theme="dark"]{--bg:#170E10;--surface:#22151A;--ink:#F2E6E8;--muted:#BBA5A9;--line:#3B2A2F;--brand:#E58896;--brand-ink:#2A0A10;--tint:#34191F;--accent:#E5B84F;color-scheme:dark}
+:root[data-pal="blue"]{--bg:#F1F4F9;--ink:#14213A;--muted:#55627A;--line:#D7DEEA;--brand:#1F4FBF;--brand-ink:#FFFFFF;--tint:#E2EAFA;--accent:#B5700F;--arm:#F2C14E}
+@media (prefers-color-scheme: dark){:root[data-pal="blue"]:not([data-theme="light"]){--bg:#0D1422;--surface:#151E31;--ink:#E4EAF6;--muted:#9FADC6;--line:#26324A;--brand:#7FA6FF;--brand-ink:#07122B;--tint:#1B2A4A;--accent:#E5B84F;color-scheme:dark}}
+:root[data-pal="blue"][data-theme="dark"]{--bg:#0D1422;--surface:#151E31;--ink:#E4EAF6;--muted:#9FADC6;--line:#26324A;--brand:#7FA6FF;--brand-ink:#07122B;--tint:#1B2A4A;--accent:#E5B84F;color-scheme:dark}
+:root[data-pal="orange"]{--bg:#F6F3F0;--ink:#1F1B18;--muted:#6A625B;--line:#E2DBD4;--brand:#C2410C;--brand-ink:#FFFFFF;--tint:#FBE8DC;--accent:#2B2622;--arm:#2B2622}
+@media (prefers-color-scheme: dark){:root[data-pal="orange"]:not([data-theme="light"]){--bg:#161311;--surface:#211C19;--ink:#F3EDE8;--muted:#B9ADA4;--line:#38302B;--brand:#FF8A4C;--brand-ink:#2A1005;--tint:#3A241A;--accent:#E8D9CC;color-scheme:dark}}
+:root[data-pal="orange"][data-theme="dark"]{--bg:#161311;--surface:#211C19;--ink:#F3EDE8;--muted:#B9ADA4;--line:#38302B;--brand:#FF8A4C;--brand-ink:#2A1005;--tint:#3A241A;--accent:#E8D9CC;color-scheme:dark}
+:root[data-pal="teal"]{--bg:#EFF6F6;--ink:#10292B;--muted:#4F6A6C;--line:#D3E2E2;--brand:#0F766E;--brand-ink:#FFFFFF;--tint:#DDF1EF;--accent:#B45309;--arm:#FDE68A}
+@media (prefers-color-scheme: dark){:root[data-pal="teal"]:not([data-theme="light"]){--bg:#0C1717;--surface:#132222;--ink:#E2F1F0;--muted:#9BB8B6;--line:#234040;--brand:#5EEAD4;--brand-ink:#04201D;--tint:#173432;--accent:#FBBF24;color-scheme:dark}}
+:root[data-pal="teal"][data-theme="dark"]{--bg:#0C1717;--surface:#132222;--ink:#E2F1F0;--muted:#9BB8B6;--line:#234040;--brand:#5EEAD4;--brand-ink:#04201D;--tint:#173432;--accent:#FBBF24;color-scheme:dark}
+:root[data-pal="gold"]{--bg:#F6F4EE;--ink:#17150F;--muted:#66604F;--line:#E1DCCB;--brand:#1C1A14;--brand-ink:#F3D26B;--tint:#EFE9D6;--accent:#6B4F00;--arm:#E6B422}
+@media (prefers-color-scheme: dark){:root[data-pal="gold"]:not([data-theme="light"]){--bg:#121109;--surface:#1C1A10;--ink:#F4EFDD;--muted:#B8B096;--line:#38341F;--brand:#E6B422;--brand-ink:#1A1500;--tint:#2E2A12;--accent:#F3D26B;color-scheme:dark}}
+:root[data-pal="gold"][data-theme="dark"]{--bg:#121109;--surface:#1C1A10;--ink:#F4EFDD;--muted:#B8B096;--line:#38341F;--brand:#E6B422;--brand-ink:#1A1500;--tint:#2E2A12;--accent:#F3D26B;color-scheme:dark}
+/* lite purple: stays light even when the viewer is in dark mode */
+:root:root[data-pal="purple"]{--bg:#F6F2FF;--surface:#FFFFFF;--ink:#2A1F45;--muted:#655A80;--line:#E4DAFA;--brand:#7C3AED;--brand-ink:#FFFFFF;--tint:#EEE7FE;--accent:#BE185D;--arm:#F9A8D4;--ok:#1E7B4A;--ok-bg:#DDF0E4;--warn:#8A5A0B;--warn-bg:#F8EBCF;--bad:#A63A2A;--bad-bg:#F6DDD8;color-scheme:light}
+:root[data-pal="purple"] header.top{background:#DDD0FE;color:#2A1F45;border-radius:0 0 16px 16px;padding:18px 16px;--ink:#1D1530}
+:root[data-pal="purple"] header.top :is(.brand small,.who){color:#4C3D75}
+:root[data-pal="purple"] header.top .btn.ghost{color:#2A1F45;border-color:#8B5CF6}
+:root[data-pal="purple"] header.top .logo .bg{fill:#fff}
+:root[data-pal="purple"] header.top .logo .ltr{stroke:#7C3AED}
+:root[data-pal="purple"] header.top .logo .arm{stroke:#BE185D}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:20px 0 14px}
+.brand{display:flex;align-items:center;gap:14px}
+.bt{display:flex;flex-direction:column;gap:2px}
+.logo{width:56px;height:52px;flex:none;filter:drop-shadow(0 3px 0 color-mix(in srgb,var(--brand) 35%,transparent))}
+.logo .bg{fill:var(--brand)}
+.logo .ltr{stroke:var(--brand-ink)}
+.logo .arm{stroke:var(--arm)}
+.brand h1{font-size:1.6rem;letter-spacing:-.01em}
+.brand small{color:var(--muted)}
+.who{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;white-space:nowrap;display:flex;gap:6px;align-items:center}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
+.badge{background:var(--accent);color:var(--brand-ink);border-radius:99px;font-size:.7rem;padding:1px 7px;font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel + .panel{margin-top:16px}
+.lede{color:var(--muted);margin:4px 0 16px;max-width:65ch}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn[disabled]{opacity:.55;cursor:default}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:var(--tint);border-radius:8px;padding:6px 10px;font-size:.82rem}
+.chip b{display:block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eg{font-size:.82rem;color:var(--muted);margin-top:10px}
+.eg button{background:none;border:0;color:var(--brand);cursor:pointer;text-decoration:underline;padding:0 6px 0 0;text-align:left}
+.matches{display:grid;gap:12px;margin-top:16px}
+.match{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.match:first-child{border-color:var(--brand)}
+.score{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:1.2rem;background:conic-gradient(var(--brand) calc(var(--s)*1%),var(--tint) 0)}
+.score span{width:50px;height:50px;border-radius:50%;background:var(--surface);display:grid;place-items:center}
+.match h3{font-size:1.05rem}
+.meta{color:var(--muted);font-size:.85rem;margin:2px 0 6px}
+.why{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem}
+.why li::before{content:"✓ ";color:var(--ok)}
+.why li.no::before{content:"△ ";color:var(--warn)}
+.top-pick{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:.88rem;margin-top:12px}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+.tablewrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:.75rem;font-weight:600}
+.pill.pending{background:var(--warn-bg);color:var(--warn)}
+.pill.approved{background:var(--ok-bg);color:var(--ok)}
+.pill.declined{background:var(--bad-bg);color:var(--bad)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.req:last-child{border-bottom:0}
+.req p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.stat{padding:14px;border-radius:10px;background:var(--tint)}
+.stat b{display:block;font-family:var(--font-display);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:.88rem}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--brand);min-width:4px}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;max-width:90vw;z-index:20}
+.sample{font-size:.78rem;color:var(--muted);margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.login{max-width:440px;margin:32px auto 0}
+.login form{display:grid;gap:14px}
+.err{color:var(--bad);font-size:.85rem;min-height:1.2em;margin:0}
+.demo{background:var(--tint);border-radius:8px;padding:10px 12px;font-size:.85rem}
+.demo b{display:block;font-family:var(--font-display);font-size:1.5rem;letter-spacing:.25em;margin-top:2px}
+#lo{text-align:center;font-size:1.4rem;letter-spacing:.45em;font-weight:600}
+.link{background:none;border:0;color:var(--brand);cursor:pointer;text-decoration:underline;padding:0;font-size:.85rem}
+.link[disabled]{color:var(--muted);text-decoration:none;cursor:default}
+.who .em{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){
+  .match{grid-template-columns:56px minmax(0,1fr)}
+  .match .go{grid-column:1/-1}
+  .score{width:52px;height:52px;font-size:1rem}.score span{width:40px;height:40px}
+  .filters{grid-template-columns:1fr}
+  .bar{grid-template-columns:96px minmax(0,1fr) 24px}
+}
+@media (prefers-reduced-motion:no-preference){.match{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 52 48" role="img" aria-label="CampusShare AI logo">
+        <rect class="bg" width="52" height="48" rx="13"/>
+        <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="ltr" d="M8 38 L17 11 L26 38 M11.5 29 H22.5"/>
+          <path class="ltr" d="M31 11 V38 M35 22 L43 38"/>
+          <path class="arm" d="M43 11 L31 26"/>
+        </g>
+      </svg>
+      <div class="bt">
+        <h1>CampusShare AI</h1>
+        <small>Rathinam Technical Campus · cross-department resource network</small>
+      </div>
+    </div>
+    <div class="who" id="who" hidden><span class="em" id="whoTxt"></span><button class="btn ghost sm" id="signout" type="button">Sign out</button></div>
+  </header>
+
+  <section class="panel login" id="login">
+    <h2>Sign in to CampusShare</h2>
+    <p class="lede" id="lede">Use your college email. We send a 6-digit one-time code to confirm it is you.</p>
+    <form id="f1" novalidate>
+      <div><label for="le">College email</label><input id="le" type="email" autocomplete="email" placeholder="name@college.edu"></div>
+      <div><label for="ld">Department</label><select id="ld"></select></div>
+      <p class="err" id="e1" role="alert"></p>
+      <button class="btn" type="submit">Send OTP</button>
+    </form>
+    <form id="f2" hidden novalidate>
+      <div class="demo">Code sent to <span id="sentTo"></span>.<br>Demo mode: no email service is connected, so the code is shown here.<b id="demo"></b></div>
+      <div><label for="lo">Enter 6-digit OTP</label><input id="lo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"></div>
+      <p class="err" id="e2" role="alert"></p>
+      <button class="btn" type="submit">Verify and sign in</button>
+      <div class="actions" style="margin:0;justify-content:space-between"><button class="link" id="resend" type="button">Resend OTP</button><button class="link" id="change" type="button">Change email</button></div>
+    </form>
+  </section>
+
+  <nav role="tablist" id="tabs" hidden></nav>
+  <main id="main" hidden></main>
+  <p class="sample"><span id="sync">Loading saved data…</span><span>Matching runs in your browser. A production version would send the OTP by email and use an LLM for request parsing.</span><button class="link" id="resetData" type="button" hidden>Reset demo data</button></p>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const DEPTS=['CSE (AIML)','ECE','EEE','Mechanical','Civil','Library','Administration'];
+const TYPES={
+  'Projector':['projector','beamer'],
+  'Oscilloscope':['oscilloscope','cro','scope'],
+  'Microcontroller kit':['arduino','raspberry','microcontroller','sensor kit','iot kit','starter kit','esp32','nodemcu'],
+  '3D printer':['3d printer','3d print','printer'],
+  'Study material':['book','textbook','study material','notes','reference'],
+  'Hall / venue':['hall','auditorium','seminar','venue','room'],
+  'Laptop':['laptop','notebook pc'],
+  'Camera':['camera','dslr','tripod'],
+  'Audio system':['speaker','microphone','mic','pa system','sound']
+};
+const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const STOP=new Set(['need','needs','want','for','the','and','with','please','some','this','that','from','student','students','class','lab','project','presentation','required','request']);
+
+const day=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const fmtShort=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function defaultResources(){
+  return [
+    {id:1,name:'Epson EB-X06 projector',type:'Projector',qty:2,dept:'ECE',loc:'ECE block, Room 204',from:iso(day(0)),to:iso(day(25)),demand:3},
+    {id:2,name:'BenQ projector',type:'Projector',qty:1,dept:'Mechanical',loc:'Mech seminar room',from:iso(day(2)),to:iso(day(25)),demand:1},
+    {id:3,name:'Digital storage oscilloscope',type:'Oscilloscope',qty:6,dept:'ECE',loc:'Lab E2',from:iso(day(0)),to:iso(day(30)),demand:2},
+    {id:4,name:'Arduino Uno starter kit',type:'Microcontroller kit',qty:10,dept:'EEE',loc:'EEE embedded lab',from:iso(day(0)),to:iso(day(30)),demand:0},
+    {id:5,name:'Raspberry Pi 4 kit',type:'Microcontroller kit',qty:8,dept:'CSE (AIML)',loc:'AIML lab',from:iso(day(0)),to:iso(day(30)),demand:4},
+    {id:6,name:'Creality Ender 3 3D printer',type:'3D printer',qty:1,dept:'Mechanical',loc:'Workshop',from:iso(day(1)),to:iso(day(20)),demand:1},
+    {id:7,name:'Digital Electronics reference set',type:'Study material',qty:15,dept:'Library',loc:'Central library, shelf T4',from:iso(day(0)),to:iso(day(60)),demand:0},
+    {id:8,name:'Seminar hall A',type:'Hall / venue',qty:1,dept:'Administration',loc:'Admin block, 1st floor',from:iso(day(1)),to:iso(day(40)),demand:2},
+    {id:9,name:'DSLR camera with tripod',type:'Camera',qty:1,dept:'ECE',loc:'Media lab',from:iso(day(3)),to:iso(day(15)),demand:0},
+    {id:10,name:'Portable PA system',type:'Audio system',qty:2,dept:'Administration',loc:'Student affairs office',from:iso(day(0)),to:iso(day(30)),demand:1},
+    {id:11,name:'Dell Latitude laptops',type:'Laptop',qty:8,dept:'Civil',loc:'Civil computing lab',from:iso(day(2)),to:iso(day(18)),demand:0},
+    {id:12,name:'Epson projector (EB-X06)',type:'Projector',qty:1,dept:'EEE',loc:'EEE seminar room',from:iso(day(0)),to:iso(day(12)),demand:0}
+  ];
+}
+function defaultRequests(){
+  return [
+    {id:1,text:'3 Raspberry Pi kits for IoT workshop',fromDept:'Mechanical',resId:5,qty:3,date:iso(day(4)),status:'pending'}
+  ];
+}
+function emptyDraft(){
+  return {name:'',type:Object.keys(TYPES)[0],qty:'1',loc:'',from:iso(day(0)),to:iso(day(30))};
+}
+
+const state={
+  user:'CSE (AIML)', email:'', tab:'find', query:'', result:null, sent:new Set(),
+  pendingDup:null, dirty:false, filter:{q:'',dept:'',type:''},
+  draft:emptyDraft(),
+  resources:defaultResources(),
+  requests:defaultRequests()
+};
+
+let DB=null;
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const saveErr=()=>toast('Could not save. Check your connection and try again.');
+const demandOf=r=>r.demand+state.requests.filter(q=>String(q.resId)===String(r.id)).length;
+const SK='cs-session';
+const LS_RES='cs-resources-v1';
+const LS_REQ='cs-requests-v1';
+
+function persistLocal(){
+  if(DB)return;
+  try{
+    localStorage.setItem(LS_RES,JSON.stringify(state.resources));
+    localStorage.setItem(LS_REQ,JSON.stringify(state.requests));
+  }catch(_){}
+}
+function loadLocal(){
+  try{
+    const r=JSON.parse(localStorage.getItem(LS_RES)||'null');
+    const q=JSON.parse(localStorage.getItem(LS_REQ)||'null');
+    if(Array.isArray(r)&&r.length)state.resources=r;
+    if(Array.isArray(q))state.requests=q;
+  }catch(_){}
+}
+
+/* ---------- AI layer: request understanding ---------- */
+function parseDate(t){
+  const now=day(0);let m,out=null;
+  const mk=(mon,d,raw,explicitYear)=>{
+    if(mon<0||mon>11||d<1||d>31)return null;
+    let y=explicitYear??now.getFullYear();
+    let dt=new Date(y,mon,d,12);
+    if(dt.getMonth()!==mon||dt.getDate()!==d)return null;
+    if(explicitYear==null&&dt<new Date(now.getTime()-864e5)){
+      dt=new Date(y+1,mon,d,12);
+      if(dt.getMonth()!==mon||dt.getDate()!==d)return null;
+    }
+    return{date:iso(dt),raw};
+  };
+  if((m=t.match(/\bday after tomorrow\b/)))out={date:iso(day(2)),raw:m[0]};
+  else if((m=t.match(/\btomorrow\b/)))out={date:iso(day(1)),raw:m[0]};
+  else if((m=t.match(/\btoday\b/)))out={date:iso(day(0)),raw:m[0]};
+  else if((m=t.match(/\bin\s+(\d{1,2})\s+days?\b/)))out={date:iso(day(+m[1])),raw:m[0]};
+  else if((m=t.match(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/)))out=mk(+m[2]-1,+m[3],m[0],+m[1]);
+  else if((m=t.match(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?('+MONTHS.join('|')+')[a-z]*\\b'))))out=mk(MONTHS.indexOf(m[2]),+m[1],m[0]);
+  else if((m=t.match(new RegExp('\\b('+MONTHS.join('|')+')[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b'))))out=mk(MONTHS.indexOf(m[1]),+m[2],m[0]);
+  else if((m=t.match(/\b(\d{1,2})[\/-](\d{1,2})\b/)))out=mk(+m[2]-1,+m[1],m[0]);
+  else if((m=t.match(new RegExp('\\b('+WD.join('|')+')\\b')))){let diff=(WD.indexOf(m[1])-now.getDay()+7)%7||7;out={date:iso(day(diff)),raw:m[0]}}
+  return out;
+}
+
+function parseRequest(text){
+  let t=text.toLowerCase();
+  const d=parseDate(t);if(d)t=t.replace(d.raw,' ');
+  // Strip model version numbers like "pi 4", "ender 3", or hyphenated codes like "eb-x06" before picking quantity
+  const qtyText=t.replace(/\b(?:pi|ender|gen|v|mark)\s+\d+\b/g,' ').replace(/\b[a-z]+-\w*\d+\w*\b/g,' ');
+  let qty=1;
+  const m=qtyText.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/);
+  if(m)qty=NUM[m[1]]||+m[1];
+  let best=null,bestN=0;
+  for(const [type,kws] of Object.entries(TYPES)){
+    const n=kws.filter(k=>t.includes(k)).length;
+    if(n>bestN){best=type;bestN=n}
+  }
+  const tokens=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)&&!NUM[w]&&!/^\d+$/.test(w));
+  return{type:best,qty:Math.max(1,qty),date:d?d.date:null,tokens,text};
+}
+
+function booked(resId,date){
+  return state.requests.filter(r=>String(r.resId)===String(resId)&&r.status==='approved'&&r.date===date).reduce((a,r)=>a+r.qty,0);
+}
+function freeUnits(r,date){return date?r.qty-booked(r.id,date):r.qty}
+
+function matchResources(p,user){
+  let excluded=0;
+  const todayStr=iso(day(0));
+  const list=state.resources.filter(r=>r.dept!==user).map(r=>{
+    let score=0;const why=[];
+    if(p.type){
+      if(r.type!==p.type)return null;
+      score+=50;why.push('Type match: '+r.type);
+      const nm=r.name.toLowerCase();
+      const typeKws=TYPES[p.type]||[];
+      const extra=p.tokens.filter(w=>!typeKws.some(k=>k.includes(w)||w.includes(k))&&nm.includes(w));
+      if(extra.length){score+=Math.min(10,5*extra.length);why.push('Name match: '+extra.join(', '))}
+    }else{
+      const nm=(r.name+' '+r.type).toLowerCase();
+      const hit=p.tokens.filter(w=>nm.includes(w));
+      if(!hit.length)return null;
+      score+=Math.min(40,20*hit.length);why.push('Name matches: '+hit.join(', '));
+    }
+    if(p.date){
+      if(p.date<r.from||p.date>r.to){excluded++;return null}
+      const free=freeUnits(r,p.date);
+      if(free<=0){excluded++;return null}
+      score+=15;why.push('Free on '+fmt(p.date));
+    }else{
+      if(r.to<todayStr){excluded++;return null}
+      if(r.qty<=0){excluded++;return null}
+      score+=8;
+    }
+    const free=freeUnits(r,p.date);
+    let partial=false;
+    if(free>=p.qty){score+=25;why.push(`${free} unit${free>1?'s':''} available (need ${p.qty})`)}
+    else{score+=Math.round(25*free/p.qty);partial=true;why.push(`Only ${free} of ${p.qty} units`)}
+    const low=demandOf(r)<=1?5:0;if(low){score+=low;why.push('Under-used so far')}
+    const loc=(r.dept+' '+r.loc).toLowerCase();
+    if(p.tokens.some(w=>loc.includes(w))){score+=5;why.push('Location mentioned')}
+    return{r,score:Math.min(100,score),why,partial,free};
+  }).filter(Boolean).sort((a,b)=>b.score-a.score);
+  return{list,excluded};
+}
+
+/* ---------- rendering ---------- */
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2800)}
+function incoming(){return state.requests.filter(q=>{const r=state.resources.find(x=>String(x.id)===String(q.resId));return r&&r.dept===state.user})}
+function outgoing(){return state.requests.filter(q=>q.fromDept===state.user)}
+function hasPendingReq(resId,date){
+  return state.requests.some(q=>q.fromDept===state.user&&String(q.resId)===String(resId)&&q.date===date&&q.status==='pending');
+}
+function renderTabs(){
+  const pend=incoming().filter(q=>q.status==='pending').length;
+  const tabs=[['find','Find a resource'],['catalogue','Catalogue'],['add','Add resource'],['requests','Requests'],['insights','Insights']];
+  $('#tabs').innerHTML=tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${state.tab===k}">${l}${k==='requests'&&pend?`<span class="badge">${pend}</span>`:''}</button>`).join('');
+}
+function render(){renderTabs();$('#main').innerHTML=({find:vFind,catalogue:vCat,add:vAdd,requests:vReq,insights:vIns})[state.tab]()}
+
+function vFind(){
+  const eg=[
+    'I need two projectors this Friday for a student presentation',
+    '4 oscilloscopes tomorrow',
+    'Arduino kits on '+fmtShort(iso(day(4))),
+    'Need a seminar hall on '+fmtShort(iso(day(6)))
+  ];
+  return `<section class="panel"><h2>What does your department need?</h2>
+  <p class="lede">Write the request the way you would say it. The assistant picks out the resource, quantity and date, then checks other departments' availability.</p>
+  <label for="q">Your request</label>
+  <textarea id="q" placeholder="e.g. I need 2 projectors this Friday">${esc(state.query)}</textarea>
+  <div class="actions"><button class="btn" data-act="analyse" type="button">Find matches</button></div>
+  <div class="eg">Try: ${eg.map(e=>`<button type="button" data-eg="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+  <div id="result">${state.result?vResult():''}</div></section>`;
+}
+function vResult(){
+  const {p,list,excluded}=state.result;
+  const chips=`<div class="chips">
+   <div class="chip"><b>Resource</b>${p.type?esc(p.type):'Not recognised'}</div>
+   <div class="chip"><b>Quantity</b>${p.qty}</div>
+   <div class="chip"><b>Date</b>${p.date?fmt(p.date):'Any day'}</div>
+   <div class="chip"><b>Requesting</b>${esc(state.user)}</div></div>`;
+  if(!list.length)return chips+`<div class="empty">No other department has a matching resource${p.date?' free on '+fmt(p.date):''}.${excluded?` ${excluded} listing${excluded>1?'s were':' was'} skipped because of availability.`:''} Try another date or wording.</div>`;
+  const cards=list.map((m,i)=>{
+    const sent=state.sent.has(m.r.id+'|'+state.result.key)||hasPendingReq(m.r.id,p.date);
+    return `<article class="match"><div class="score" style="--s:${m.score}"><span>${m.score}</span></div>
+    <div>${i===0?'<div class="top-pick">Top match</div>':''}<h3>${esc(m.r.name)}</h3>
+    <div class="meta">${esc(m.r.dept)} · ${esc(m.r.loc)}</div>
+    <ul class="why">${m.why.map(w=>`<li class="${/Only/.test(w)?'no':''}">${esc(w)}</li>`).join('')}</ul></div>
+    <div class="go"><button class="btn sm" type="button" data-act="send" data-id="${m.r.id}" ${sent?'disabled':''}>${sent?'Request sent':'Request this'}</button></div></article>`}).join('');
+  return chips+(excluded?`<div class="note">${excluded} listing${excluded>1?'s were':' was'} left out because unavailable${p.date?' for '+fmt(p.date):''}.</div>`:'')+`<div class="matches">${cards}</div><p class="eg">Match score combines resource type, quantity, date availability and how under-used the item is. The owning department still has to approve.</p>`;
+}
+function catRowsHtml(){
+  const f=state.filter;
+  const rows=state.resources.filter(r=>(!f.dept||r.dept===f.dept)&&(!f.type||r.type===f.type)&&(!f.q||(r.name+' '+r.loc+' '+r.type).toLowerCase().includes(f.q.toLowerCase())));
+  return rows.map(r=>`<tr><td><b>${esc(r.name)}</b><div class="meta" style="margin:0">${esc(r.type)}</div></td><td>${esc(r.dept)}</td><td>${esc(r.loc)}</td><td>${fmt(r.from)} – ${fmt(r.to)}</td><td class="n">${r.qty}</td></tr>`).join('')
+    ||`<tr><td colspan="5" class="empty">${state.resources.length?'Nothing matches these filters.':'No resources listed yet. Use Add resource to list the first one.'}</td></tr>`;
+}
+function vCat(){
+  const f=state.filter;
+  return `<section class="panel"><h2>Shared catalogue</h2><p class="lede">Every resource listed by every department, in one place.</p>
+  <div class="filters"><div><label for="fq">Search</label><input id="fq" value="${esc(f.q)}" placeholder="Name or location"></div>
+  <div><label for="fd">Department</label><select id="fd"><option value="">All</option>${DEPTS.map(d=>`<option ${f.dept===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>
+  <div><label for="ft">Type</label><select id="ft"><option value="">All</option>${Object.keys(TYPES).map(d=>`<option ${f.type===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Resource</th><th>Department</th><th>Location</th><th>Available</th><th class="n">Units</th></tr></thead><tbody id="cat-rows">
+  ${catRowsHtml()}
+  </tbody></table></div></section>`;
+}
+function vAdd(){
+  const dup=state.pendingDup, d=state.draft;
+  return `<section class="panel"><h2>List a resource for ${esc(state.user)}</h2>
+  <p class="lede">Add equipment, materials or spaces your department can share. Keep the dates up to date so matches stay accurate.</p>
+  <form id="addform"><div class="row">
+   <div><label for="an">Name</label><input id="an" required value="${esc(d.name)}" placeholder="e.g. Fluke multimeter"></div>
+   <div><label for="at">Type</label><select id="at">${Object.keys(TYPES).map(t=>`<option ${d.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+   <div><label for="aq">Units</label><input id="aq" type="number" min="1" step="1" value="${esc(d.qty)}" required></div>
+   <div><label for="al">Location</label><input id="al" required value="${esc(d.loc)}" placeholder="Room / lab"></div>
+   <div><label for="af">Available from</label><input id="af" type="date" value="${esc(d.from)}" required></div>
+   <div><label for="ato">Available until</label><input id="ato" type="date" value="${esc(d.to)}" required></div></div>
+   ${dup?`<div class="note" id="dup-note"><b>Possible duplicate.</b> Similar entries already exist: ${dup.map(r=>esc(r.name)+' ('+esc(r.dept)+')').join('; ')}. Check the catalogue, or add anyway.</div>`:''}
+   <div class="actions"><button class="btn" id="add-btn" type="submit">${dup?'Add anyway':'Add to catalogue'}</button></div></form></section>`;
+}
+function vReq(){
+  const inc=incoming(),out=outgoing().filter(q=>state.resources.some(r=>String(r.id)===String(q.resId)));
+  const resOf=q=>state.resources.find(r=>String(r.id)===String(q.resId));
+  const pill=s=>`<span class="pill ${s}">${s[0].toUpperCase()+s.slice(1)}</span>`;
+  return `<div class="two"><section class="panel"><h2>Needs your approval</h2><p class="lede">Requests for ${esc(state.user)} resources.</p>
+  ${inc.length?inc.map(q=>`<div class="req"><div><p><b>${q.qty} × ${esc(resOf(q).name)}</b></p><p class="meta" style="margin:0">From ${esc(q.fromDept)} · ${q.date?fmt(q.date):'any day'}</p></div>
+   <div class="actions" style="margin:0">${q.status==='pending'?`<button class="btn sm" type="button" data-act="approve" data-id="${q.id}">Approve</button><button class="btn sm bad" type="button" data-act="decline" data-id="${q.id}">Decline</button>`:pill(q.status)}</div></div>`).join(''):'<div class="empty">No requests for your resources yet.</div>'}</section>
+  <section class="panel"><h2>Sent by ${esc(state.user)}</h2><p class="lede">Track the answers to your requests.</p>
+  ${out.length?out.map(q=>`<div class="req"><div><p><b>${q.qty} × ${esc(resOf(q).name)}</b></p><p class="meta" style="margin:0">To ${esc(resOf(q).dept)} · ${q.date?fmt(q.date):'any day'}</p></div>${pill(q.status)}</div>`).join(''):'<div class="empty">You have not sent any requests. Use Find a resource.</div>'}</section></div>`;
+}
+function vIns(){
+  const byType={};state.resources.forEach(r=>byType[r.type]=(byType[r.type]||0)+demandOf(r));
+  const arr=Object.entries(byType).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...arr.map(a=>a[1]));
+  const under=[...state.resources].filter(r=>demandOf(r)<=1).sort((a,b)=>demandOf(a)-demandOf(b)||b.qty-a.qty);
+  const units=state.resources.reduce((a,r)=>a+r.qty,0);
+  return `<div class="stats"><div class="stat"><b>${state.resources.length}</b><span>Listings</span></div><div class="stat"><b>${units}</b><span>Units shared</span></div>
+  <div class="stat"><b>${state.requests.filter(q=>q.status==='pending').length}</b><span>Pending requests</span></div><div class="stat"><b>${state.requests.filter(q=>q.status==='approved').length}</b><span>Approved bookings</span></div></div>
+  <div class="two"><section class="panel"><h2>Most requested</h2><p class="lede">Requests per resource type.</p><div class="bars">${arr.map(([t,n])=>`<div class="bar"><span>${esc(t)}</span><i style="width:${n/max*100}%"></i><em>${n}</em></div>`).join('')}</div></section>
+  <section class="panel"><h2>Under-used resources</h2><p class="lede">One request or none so far. Good candidates to promote.</p>
+  ${under.length?under.map(r=>`<div class="req"><div><p><b>${esc(r.name)}</b></p><p class="meta" style="margin:0">${esc(r.dept)} · ${r.qty} unit${r.qty>1?'s':''}</p></div><span class="pill ${demandOf(r)?'pending':'declined'}">${demandOf(r)} request${demandOf(r)===1?'':'s'}</span></div>`).join(''):'<div class="empty">All listed resources have active demand.</div>'}</section></div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-tab]');
+  if(tab){state.tab=tab.dataset.tab;state.pendingDup=null;render();return}
+  const eg=e.target.closest('[data-eg]');
+  if(eg){state.query=eg.dataset.eg;$('#q').value=state.query;analyse();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act,id=a.dataset.id;
+  if(act==='analyse')analyse();
+  if(act==='send'){
+    if(!state.result)return;
+    const m=state.result.list.find(x=>String(x.r.id)===id),p=state.result.p;
+    if(!m||hasPendingReq(m.r.id,p.date))return;
+    const rq={id:newId('q'),text:p.text,fromDept:state.user,by:state.email,resId:m.r.id,qty:Math.min(p.qty,m.free)||1,date:p.date,status:'pending'};
+    state.sent.add(id+'|'+state.result.key);
+    if(DB)DB.doc('requests/'+rq.id).set(rq).catch(saveErr);
+    else{state.requests.push(rq);persistLocal()}
+    toast('Request sent to '+m.r.dept+' for approval');render();
+  }
+  if(act==='approve'||act==='decline'){
+    const q=state.requests.find(x=>String(x.id)===id),r=q&&state.resources.find(x=>String(x.id)===String(q.resId));
+    if(!q||!r||q.status!=='pending')return;
+    if(act==='approve'&&freeUnits(r,q.date)<q.qty){
+      toast(q.date?'Not enough free units on '+fmt(q.date):'Not enough units available');
+      return;
+    }
+    const st=act==='approve'?'approved':'declined';
+    if(DB)DB.doc('requests/'+q.id).update({status:st}).catch(saveErr);
+    else{q.status=st;persistLocal()}
+    toast(act==='approve'?'Approved. Hand over on '+(q.date?fmt(q.date):'the agreed day'):'Request declined');render();
+  }
+});
+
+function analyse(){
+  const text=$('#q').value.trim();state.query=text;
+  if(!text){toast('Type what you need first');return}
+  const p=parseRequest(text);const {list,excluded}=matchResources(p,state.user);
+  state.result={p,list,excluded,key:Date.now()};render();
+}
+
+function syncAddDraft(el){
+  const map={an:'name',at:'type',aq:'qty',al:'loc',af:'from',ato:'to'};
+  const k=map[el.id];
+  if(!k)return;
+  state.draft[k]=el.value;
+  if(state.pendingDup&&(k==='name'||k==='type')){
+    state.pendingDup=null;
+    const note=$('#dup-note');if(note)note.remove();
+    const btn=$('#add-btn');if(btn)btn.textContent='Add to catalogue';
+  }
+}
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){state.query=e.target.value;return}
+  if(e.target.id==='fq'){
+    state.filter.q=e.target.value;
+    const tbody=$('#cat-rows');
+    if(tbody)tbody.innerHTML=catRowsHtml();
+    return;
+  }
+  if(e.target.closest&&e.target.closest('#addform'))syncAddDraft(e.target);
+});
+
+document.addEventListener('change',e=>{
+  if(e.target.id==='fd'){state.filter.dept=e.target.value;const tbody=$('#cat-rows');if(tbody)tbody.innerHTML=catRowsHtml();return}
+  if(e.target.id==='ft'){state.filter.type=e.target.value;const tbody=$('#cat-rows');if(tbody)tbody.innerHTML=catRowsHtml();return}
+  if(e.target.closest&&e.target.closest('#addform'))syncAddDraft(e.target);
+});
+
+document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey))analyse()});
+
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='addform')return;e.preventDefault();
+  const v=id=>$('#'+id).value.trim();
+  const name=v('an'),type=v('at'),loc=v('al'),from=v('af'),to=v('ato'),qty=Number(v('aq'));
+  state.draft={name,type,qty:v('aq'),loc,from,to};
+  if(!name||!loc){toast('Enter both name and location');return}
+  if(!Number.isInteger(qty)||qty<1){toast('Units must be at least 1');return}
+  if(from>to){toast('"Available until" must be after "Available from"');return}
+  const toks=s=>new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>1));
+  const a=toks(name);
+  const dups=state.resources.filter(r=>{
+    if(r.type!==type)return false;
+    const b=toks(r.name);
+    const inter=[...a].filter(x=>b.has(x)).length;
+    const union=new Set([...a,...b]).size;
+    return union>0&&inter/union>=0.4;
+  });
+  if(dups.length&&!state.pendingDup){state.pendingDup=dups;render();return}
+  const nr={id:newId('r'),name,type,qty,dept:state.user,loc,from,to,demand:0,by:state.email};
+  if(DB)DB.doc('resources/'+nr.id).set(nr).catch(saveErr);
+  else{state.resources.push(nr);persistLocal()}
+  state.pendingDup=null;state.draft=emptyDraft();
+  toast('Added to the shared catalogue');state.tab='catalogue';render();
+});
+
+$('#ld').innerHTML=DEPTS.map(d=>`<option>${esc(d)}</option>`).join('');
+
+/* ---------- email + OTP sign-in (demo: OTP shown on screen) ---------- */
+const auth={otp:'',exp:0,tries:0,email:'',dept:'',timer:null};
+function startCooldown(){
+  let s=30;const b=$('#resend');b.disabled=true;clearInterval(auth.timer);
+  const tick=()=>{b.textContent=s>0?'Resend OTP in '+s+'s':'Resend OTP';if(s<=0){b.disabled=false;clearInterval(auth.timer)}s--};tick();auth.timer=setInterval(tick,1000);
+}
+function sendOtp(){
+  auth.otp=String(Math.floor(100000+Math.random()*900000));auth.exp=Date.now()+5*60e3;auth.tries=0;
+  $('#demo').textContent=auth.otp;$('#sentTo').textContent=auth.email;$('#lo').value='';$('#e2').textContent='';startCooldown();
+}
+$('#f1').addEventListener('submit',e=>{
+  e.preventDefault();const email=$('#le').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('#e1').textContent='Enter a valid email address, like name@college.edu.';return}
+  $('#e1').textContent='';auth.email=email;auth.dept=$('#ld').value;sendOtp();
+  $('#f1').hidden=true;$('#f2').hidden=false;$('#lede').textContent='Check your email for the code. It is valid for 5 minutes.';$('#lo').focus();
+});
+$('#resend').addEventListener('click',()=>{sendOtp();toast('New OTP sent')});
+$('#change').addEventListener('click',()=>{
+  clearInterval(auth.timer);
+  $('#f2').hidden=true;$('#f1').hidden=false;$('#lede').textContent='Use your college email. We send a 6-digit one-time code to confirm it is you.';$('#le').focus();
+});
+$('#lo').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
+$('#f2').addEventListener('submit',e=>{
+  e.preventDefault();const err=$('#e2'),v=$('#lo').value;
+  if(Date.now()>auth.exp){err.textContent='This OTP has expired. Use Resend OTP.';return}
+  if(auth.tries>=3){err.textContent='Too many wrong attempts. Use Resend OTP for a new code.';return}
+  if(v.length<6){err.textContent='Enter all 6 digits.';return}
+  if(v!==auth.otp){auth.tries++;err.textContent=auth.tries>=3?'Too many wrong attempts. Use Resend OTP for a new code.':'Wrong OTP. '+(3-auth.tries)+' attempt'+(3-auth.tries===1?'':'s')+' left.';return}
+  clearInterval(auth.timer);state.user=auth.dept;state.email=auth.email;
+  try{localStorage.setItem(SK,JSON.stringify({email:auth.email,dept:auth.dept}))}catch(_){}
+  enterApp();
+});
+$('#signout').addEventListener('click',()=>{
+  clearInterval(auth.timer);
+  try{localStorage.removeItem(SK)}catch(_){}
+  state.query='';state.result=null;state.sent=new Set();state.pendingDup=null;
+  state.filter={q:'',dept:'',type:''};state.draft=emptyDraft();state.tab='find';
+  $('#login').hidden=false;$('#tabs').hidden=true;$('#main').hidden=true;$('#who').hidden=true;
+  $('#f2').hidden=true;$('#f1').hidden=false;$('#le').value='';$('#lede').textContent='Use your college email. We send a 6-digit one-time code to confirm it is you.';toast('Signed out');
+});
+$('#resetData').addEventListener('click',()=>{
+  if(DB)return;
+  try{localStorage.removeItem(LS_RES);localStorage.removeItem(LS_REQ)}catch(_){}
+  state.resources=defaultResources();state.requests=defaultRequests();
+  state.sent=new Set();state.result=null;state.pendingDup=null;
+  persistLocal();toast('Demo data reset');if(!$('#main').hidden)render();
+});
+
+function enterApp(){
+  state.query='';state.result=null;
+  $('#login').hidden=true;$('#tabs').hidden=false;$('#main').hidden=false;$('#who').hidden=false;
+  $('#whoTxt').textContent=state.email+' · '+state.user;$('#whoTxt').title=state.email;
+  toast('Signed in as '+state.user);render();
+}
+
+/* ---------- auto-save: shared db or local browser storage ---------- */
+function refresh(){
+  if($('#main').hidden)return;
+  const a=document.activeElement;
+  if(a&&a.closest&&a.closest('#main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){state.dirty=true;return}
+  if(state.result){const m=matchResources(state.result.p,state.user);state.result={...state.result,list:m.list,excluded:m.excluded}}
+  render();
+}
+document.addEventListener('focusout',()=>{if(state.dirty){state.dirty=false;setTimeout(refresh,0)}});
+
+async function connectDb(){
+  let db=null;
+  try{db=window.claude&&await window.claude.use('db')}catch(_){db=null}
+  const sync=$('#sync');
+  if(!db){
+    loadLocal();
+    sync.textContent='Saved locally in your browser.';
+    $('#resetData').hidden=false;
+    if(!$('#main').hidden)render();
+    return;
+  }
+  const got={r:false,q:false};
+  const wait=setTimeout(()=>{sync.textContent='Saved data cannot be reached yet. Showing sample data.'},10000);
+  const sub=(col,key,apply)=>db.collection(col).onSnapshot(s=>{
+    if(s.metadata.fromCache&&s.empty)return;
+    DB=db;apply(s.docs.map(d=>d.data()));got[key]=true;
+    if(got.r&&got.q){clearTimeout(wait);sync.textContent='Auto-save on. Changes are stored and shared with everyone who opens this page.'}
+    refresh();
+  },()=>{sync.textContent='Saved data is unavailable right now.'});
+  sub('resources','r',a=>{state.resources=a});
+  sub('requests','q',a=>{state.requests=a});
+}
+
+document.documentElement.setAttribute('data-pal','purple');
+try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&s.email&&DEPTS.includes(s.dept)){state.user=s.dept;state.email=s.email;enterApp()}}catch(_){}
+connectDb();
+</script>
+</body>
+</html>
