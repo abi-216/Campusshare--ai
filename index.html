@@ -12,6 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 [hidden]{display:none!important}
 body{margin:0}
@@ -31,26 +32,6 @@ body{margin:0}
   --bg:#1A0B35; --surface:#27144A; --ink:#EFE9FA; --muted:#B4A8CB; --line:#33284A;
   --brand:#B794F6; --brand-ink:#1A0B33; --tint:#2B1F47; --accent:#F472B6;
   --ok:#6FD39B; --ok-bg:#183425; --warn:#E5B567; --warn-bg:#3A2D12; --bad:#F09282; --bad-bg:#40201B; color-scheme:dark}
-/* colour themes: purple is the default set above; each block below swaps the tokens */
-:root[data-pal="green"]{--bg:#F1F4EF;--ink:#14261F;--muted:#586861;--line:#D8DFD7;--brand:#0F5E4A;--brand-ink:#FFFFFF;--tint:#E3EEE8;--accent:#B5700F;--arm:#F2C14E}
-@media (prefers-color-scheme: dark){:root[data-pal="green"]:not([data-theme="light"]){--bg:#0E1613;--surface:#16211D;--ink:#E5EEE8;--muted:#9CB0A6;--line:#2A3A34;--brand:#4CC3A0;--brand-ink:#0A1713;--tint:#1C2E27;--accent:#E8A04F;color-scheme:dark}}
-:root[data-pal="green"][data-theme="dark"]{--bg:#0E1613;--surface:#16211D;--ink:#E5EEE8;--muted:#9CB0A6;--line:#2A3A34;--brand:#4CC3A0;--brand-ink:#0A1713;--tint:#1C2E27;--accent:#E8A04F;color-scheme:dark}
-:root[data-pal="maroon"]{--bg:#F6F1EF;--ink:#2A1A1C;--muted:#6B5A5C;--line:#E3D8D8;--brand:#7A1F2B;--brand-ink:#FFFFFF;--tint:#F4E5E6;--accent:#B5700F;--arm:#F2C14E}
-@media (prefers-color-scheme: dark){:root[data-pal="maroon"]:not([data-theme="light"]){--bg:#170E10;--surface:#22151A;--ink:#F2E6E8;--muted:#BBA5A9;--line:#3B2A2F;--brand:#E58896;--brand-ink:#2A0A10;--tint:#34191F;--accent:#E5B84F;color-scheme:dark}}
-:root[data-pal="maroon"][data-theme="dark"]{--bg:#170E10;--surface:#22151A;--ink:#F2E6E8;--muted:#BBA5A9;--line:#3B2A2F;--brand:#E58896;--brand-ink:#2A0A10;--tint:#34191F;--accent:#E5B84F;color-scheme:dark}
-:root[data-pal="blue"]{--bg:#F1F4F9;--ink:#14213A;--muted:#55627A;--line:#D7DEEA;--brand:#1F4FBF;--brand-ink:#FFFFFF;--tint:#E2EAFA;--accent:#B5700F;--arm:#F2C14E}
-@media (prefers-color-scheme: dark){:root[data-pal="blue"]:not([data-theme="light"]){--bg:#0D1422;--surface:#151E31;--ink:#E4EAF6;--muted:#9FADC6;--line:#26324A;--brand:#7FA6FF;--brand-ink:#07122B;--tint:#1B2A4A;--accent:#E5B84F;color-scheme:dark}}
-:root[data-pal="blue"][data-theme="dark"]{--bg:#0D1422;--surface:#151E31;--ink:#E4EAF6;--muted:#9FADC6;--line:#26324A;--brand:#7FA6FF;--brand-ink:#07122B;--tint:#1B2A4A;--accent:#E5B84F;color-scheme:dark}
-:root[data-pal="orange"]{--bg:#F6F3F0;--ink:#1F1B18;--muted:#6A625B;--line:#E2DBD4;--brand:#C2410C;--brand-ink:#FFFFFF;--tint:#FBE8DC;--accent:#2B2622;--arm:#2B2622}
-@media (prefers-color-scheme: dark){:root[data-pal="orange"]:not([data-theme="light"]){--bg:#161311;--surface:#211C19;--ink:#F3EDE8;--muted:#B9ADA4;--line:#38302B;--brand:#FF8A4C;--brand-ink:#2A1005;--tint:#3A241A;--accent:#E8D9CC;color-scheme:dark}}
-:root[data-pal="orange"][data-theme="dark"]{--bg:#161311;--surface:#211C19;--ink:#F3EDE8;--muted:#B9ADA4;--line:#38302B;--brand:#FF8A4C;--brand-ink:#2A1005;--tint:#3A241A;--accent:#E8D9CC;color-scheme:dark}
-:root[data-pal="teal"]{--bg:#EFF6F6;--ink:#10292B;--muted:#4F6A6C;--line:#D3E2E2;--brand:#0F766E;--brand-ink:#FFFFFF;--tint:#DDF1EF;--accent:#B45309;--arm:#FDE68A}
-@media (prefers-color-scheme: dark){:root[data-pal="teal"]:not([data-theme="light"]){--bg:#0C1717;--surface:#132222;--ink:#E2F1F0;--muted:#9BB8B6;--line:#234040;--brand:#5EEAD4;--brand-ink:#04201D;--tint:#173432;--accent:#FBBF24;color-scheme:dark}}
-:root[data-pal="teal"][data-theme="dark"]{--bg:#0C1717;--surface:#132222;--ink:#E2F1F0;--muted:#9BB8B6;--line:#234040;--brand:#5EEAD4;--brand-ink:#04201D;--tint:#173432;--accent:#FBBF24;color-scheme:dark}
-:root[data-pal="gold"]{--bg:#F6F4EE;--ink:#17150F;--muted:#66604F;--line:#E1DCCB;--brand:#1C1A14;--brand-ink:#F3D26B;--tint:#EFE9D6;--accent:#6B4F00;--arm:#E6B422}
-@media (prefers-color-scheme: dark){:root[data-pal="gold"]:not([data-theme="light"]){--bg:#121109;--surface:#1C1A10;--ink:#F4EFDD;--muted:#B8B096;--line:#38341F;--brand:#E6B422;--brand-ink:#1A1500;--tint:#2E2A12;--accent:#F3D26B;color-scheme:dark}}
-:root[data-pal="gold"][data-theme="dark"]{--bg:#121109;--surface:#1C1A10;--ink:#F4EFDD;--muted:#B8B096;--line:#38341F;--brand:#E6B422;--brand-ink:#1A1500;--tint:#2E2A12;--accent:#F3D26B;color-scheme:dark}
-/* lite purple: stays light even when the viewer is in dark mode */
 :root:root[data-pal="purple"]{--bg:#F6F2FF;--surface:#FFFFFF;--ink:#2A1F45;--muted:#655A80;--line:#E4DAFA;--brand:#7C3AED;--brand-ink:#FFFFFF;--tint:#EEE7FE;--accent:#BE185D;--arm:#F9A8D4;--ok:#1E7B4A;--ok-bg:#DDF0E4;--warn:#8A5A0B;--warn-bg:#F8EBCF;--bad:#A63A2A;--bad-bg:#F6DDD8;color-scheme:light}
 :root[data-pal="purple"] header.top{background:#DDD0FE;color:#2A1F45;border-radius:0 0 16px 16px;padding:18px 16px;--ink:#1D1530}
 :root[data-pal="purple"] header.top :is(.brand small,.who){color:#4C3D75}
@@ -136,9 +117,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .login{max-width:440px;margin:32px auto 0}
 .login form{display:grid;gap:14px}
 .err{color:var(--bad);font-size:.85rem;min-height:1.2em;margin:0}
-.demo{background:var(--tint);border-radius:8px;padding:10px 12px;font-size:.85rem}
-.demo b{display:block;font-family:var(--font-display);font-size:1.5rem;letter-spacing:.25em;margin-top:2px}
-#lo{text-align:center;font-size:1.4rem;letter-spacing:.45em;font-weight:600}
+.info{background:var(--tint);border-radius:8px;padding:11px 13px;font-size:.88rem}
+#lo{text-align:center;font-size:1.4rem;letter-spacing:.35em;font-weight:600}
 .link{background:none;border:0;color:var(--brand);cursor:pointer;text-decoration:underline;padding:0;font-size:.85rem}
 .link[disabled]{color:var(--muted);text-decoration:none;cursor:default}
 .who .em{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -174,29 +154,33 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
   <section class="panel login" id="login">
     <h2>Sign in to CampusShare</h2>
-    <p class="lede" id="lede">Use your college email. We send a 6-digit one-time code to confirm it is you.</p>
+    <p class="lede" id="lede">Use your email address. We will send a verification code directly to your inbox.</p>
     <form id="f1" novalidate>
-      <div><label for="le">College email</label><input id="le" type="email" autocomplete="email" placeholder="name@college.edu"></div>
+      <div><label for="le">Email address</label><input id="le" type="email" autocomplete="email" placeholder="name@college.edu"></div>
       <div><label for="ld">Department</label><select id="ld"></select></div>
       <p class="err" id="e1" role="alert"></p>
-      <button class="btn" type="submit">Send OTP</button>
+      <button class="btn" id="sendOtpBtn" type="submit">Send OTP</button>
     </form>
     <form id="f2" hidden novalidate>
-      <div class="demo">Code sent to <span id="sentTo"></span>.<br>Demo mode: no email service is connected, so the code is shown here.<b id="demo"></b></div>
-      <div><label for="lo">Enter 6-digit OTP</label><input id="lo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"></div>
+      <div class="info">Verification code sent to <strong id="sentTo"></strong>.<br>Check your email inbox (and Spam/Promotions folder) and enter the code below.</div>
+      <div><label for="lo">Enter OTP code</label><input id="lo" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="------"></div>
       <p class="err" id="e2" role="alert"></p>
-      <button class="btn" type="submit">Verify and sign in</button>
+      <button class="btn" id="verifyBtn" type="submit">Verify and sign in</button>
       <div class="actions" style="margin:0;justify-content:space-between"><button class="link" id="resend" type="button">Resend OTP</button><button class="link" id="change" type="button">Change email</button></div>
     </form>
   </section>
 
   <nav role="tablist" id="tabs" hidden></nav>
   <main id="main" hidden></main>
-  <p class="sample"><span id="sync">Loading saved data…</span><span>Matching runs in your browser. A production version would send the OTP by email and use an LLM for request parsing.</span><button class="link" id="resetData" type="button" hidden>Reset demo data</button></p>
+  <p class="sample"><span id="sync">Connecting…</span><span>Matching runs in your browser. Email OTP &amp; shared campus data powered by Supabase.</span></p>
 </div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
+const SUPABASE_URL='https://ltdqdizwvuuiarvqdfby.supabase.co';
+const SUPABASE_KEY='sb_publishable_fNa2oiGxNO7bWfwNcP1qow_5FXTu1bm';
+const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+
 const DEPTS=['CSE (AIML)','ECE','EEE','Mechanical','Civil','Library','Administration'];
 const TYPES={
   'Projector':['projector','beamer'],
@@ -220,61 +204,33 @@ const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'
 const fmtShort=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function defaultResources(){
-  return [
-    {id:1,name:'Epson EB-X06 projector',type:'Projector',qty:2,dept:'ECE',loc:'ECE block, Room 204',from:iso(day(0)),to:iso(day(25)),demand:3},
-    {id:2,name:'BenQ projector',type:'Projector',qty:1,dept:'Mechanical',loc:'Mech seminar room',from:iso(day(2)),to:iso(day(25)),demand:1},
-    {id:3,name:'Digital storage oscilloscope',type:'Oscilloscope',qty:6,dept:'ECE',loc:'Lab E2',from:iso(day(0)),to:iso(day(30)),demand:2},
-    {id:4,name:'Arduino Uno starter kit',type:'Microcontroller kit',qty:10,dept:'EEE',loc:'EEE embedded lab',from:iso(day(0)),to:iso(day(30)),demand:0},
-    {id:5,name:'Raspberry Pi 4 kit',type:'Microcontroller kit',qty:8,dept:'CSE (AIML)',loc:'AIML lab',from:iso(day(0)),to:iso(day(30)),demand:4},
-    {id:6,name:'Creality Ender 3 3D printer',type:'3D printer',qty:1,dept:'Mechanical',loc:'Workshop',from:iso(day(1)),to:iso(day(20)),demand:1},
-    {id:7,name:'Digital Electronics reference set',type:'Study material',qty:15,dept:'Library',loc:'Central library, shelf T4',from:iso(day(0)),to:iso(day(60)),demand:0},
-    {id:8,name:'Seminar hall A',type:'Hall / venue',qty:1,dept:'Administration',loc:'Admin block, 1st floor',from:iso(day(1)),to:iso(day(40)),demand:2},
-    {id:9,name:'DSLR camera with tripod',type:'Camera',qty:1,dept:'ECE',loc:'Media lab',from:iso(day(3)),to:iso(day(15)),demand:0},
-    {id:10,name:'Portable PA system',type:'Audio system',qty:2,dept:'Administration',loc:'Student affairs office',from:iso(day(0)),to:iso(day(30)),demand:1},
-    {id:11,name:'Dell Latitude laptops',type:'Laptop',qty:8,dept:'Civil',loc:'Civil computing lab',from:iso(day(2)),to:iso(day(18)),demand:0},
-    {id:12,name:'Epson projector (EB-X06)',type:'Projector',qty:1,dept:'EEE',loc:'EEE seminar room',from:iso(day(0)),to:iso(day(12)),demand:0}
-  ];
-}
-function defaultRequests(){
-  return [
-    {id:1,text:'3 Raspberry Pi kits for IoT workshop',fromDept:'Mechanical',resId:5,qty:3,date:iso(day(4)),status:'pending'}
-  ];
-}
 function emptyDraft(){
   return {name:'',type:Object.keys(TYPES)[0],qty:'1',loc:'',from:iso(day(0)),to:iso(day(30))};
 }
 
 const state={
-  user:'CSE (AIML)', email:'', tab:'find', query:'', result:null, sent:new Set(),
+  uid:null, user:'CSE (AIML)', email:'', tab:'find', query:'', result:null, sent:new Set(),
   pendingDup:null, dirty:false, filter:{q:'',dept:'',type:''},
   draft:emptyDraft(),
-  resources:defaultResources(),
-  requests:defaultRequests()
+  resources:[],
+  requests:[]
 };
 
-let DB=null;
-const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const saveErr=()=>toast('Could not save. Check your connection and try again.');
+let rtChannel=null;
 const demandOf=r=>r.demand+state.requests.filter(q=>String(q.resId)===String(r.id)).length;
-const SK='cs-session';
-const LS_RES='cs-resources-v1';
-const LS_REQ='cs-requests-v1';
+const PENDING_DEPT_KEY='cs-pending-dept';
 
-function persistLocal(){
-  if(DB)return;
-  try{
-    localStorage.setItem(LS_RES,JSON.stringify(state.resources));
-    localStorage.setItem(LS_REQ,JSON.stringify(state.requests));
-  }catch(_){}
+function mapResource(row){
+  return {
+    id:row.id, name:row.name, type:row.type, qty:row.qty, dept:row.dept, loc:row.loc,
+    from:row.avail_from, to:row.avail_to, demand:row.demand||0, ownerId:row.owner_id
+  };
 }
-function loadLocal(){
-  try{
-    const r=JSON.parse(localStorage.getItem(LS_RES)||'null');
-    const q=JSON.parse(localStorage.getItem(LS_REQ)||'null');
-    if(Array.isArray(r)&&r.length)state.resources=r;
-    if(Array.isArray(q))state.requests=q;
-  }catch(_){}
+function mapRequest(row){
+  return {
+    id:row.id, text:row.text, fromDept:row.from_dept, resId:row.res_id,
+    qty:row.qty, date:row.req_date||null, status:row.status, requesterId:row.requester_id
+  };
 }
 
 /* ---------- AI layer: request understanding ---------- */
@@ -306,7 +262,6 @@ function parseDate(t){
 function parseRequest(text){
   let t=text.toLowerCase();
   const d=parseDate(t);if(d)t=t.replace(d.raw,' ');
-  // Strip model version numbers like "pi 4", "ender 3", or hyphenated codes like "eb-x06" before picking quantity
   const qtyText=t.replace(/\b(?:pi|ender|gen|v|mark)\s+\d+\b/g,' ').replace(/\b[a-z]+-\w*\d+\w*\b/g,' ');
   let qty=1;
   const m=qtyText.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/);
@@ -465,7 +420,7 @@ function vIns(){
 }
 
 /* ---------- events ---------- */
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
   const tab=e.target.closest('[data-tab]');
   if(tab){state.tab=tab.dataset.tab;state.pendingDup=null;render();return}
   const eg=e.target.closest('[data-eg]');
@@ -474,16 +429,23 @@ document.addEventListener('click',e=>{
   const act=a.dataset.act,id=a.dataset.id;
   if(act==='analyse')analyse();
   if(act==='send'){
-    if(!state.result)return;
+    if(!sb||!state.uid||!state.result)return;
     const m=state.result.list.find(x=>String(x.r.id)===id),p=state.result.p;
     if(!m||hasPendingReq(m.r.id,p.date))return;
-    const rq={id:newId('q'),text:p.text,fromDept:state.user,by:state.email,resId:m.r.id,qty:Math.min(p.qty,m.free)||1,date:p.date,status:'pending'};
+    a.disabled=true;a.textContent='Sending…';
+    const {data,error}=await sb.from('requests').insert({
+      text:p.text,from_dept:state.user,res_id:m.r.id,
+      qty:Math.min(p.qty,m.free)||1,req_date:p.date||null,
+      status:'pending',requester_id:state.uid
+    }).select().single();
+    if(error){toast('Could not send request: '+error.message);a.disabled=false;a.textContent='Request this';return}
+    const mapped=mapRequest(data);
+    if(!state.requests.some(x=>x.id===mapped.id))state.requests.unshift(mapped);
     state.sent.add(id+'|'+state.result.key);
-    if(DB)DB.doc('requests/'+rq.id).set(rq).catch(saveErr);
-    else{state.requests.push(rq);persistLocal()}
     toast('Request sent to '+m.r.dept+' for approval');render();
   }
   if(act==='approve'||act==='decline'){
+    if(!sb||!state.uid)return;
     const q=state.requests.find(x=>String(x.id)===id),r=q&&state.resources.find(x=>String(x.id)===String(q.resId));
     if(!q||!r||q.status!=='pending')return;
     if(act==='approve'&&freeUnits(r,q.date)<q.qty){
@@ -491,8 +453,10 @@ document.addEventListener('click',e=>{
       return;
     }
     const st=act==='approve'?'approved':'declined';
-    if(DB)DB.doc('requests/'+q.id).update({status:st}).catch(saveErr);
-    else{q.status=st;persistLocal()}
+    a.disabled=true;
+    const {error}=await sb.from('requests').update({status:st}).eq('id',q.id);
+    if(error){toast('Could not update request: '+error.message);a.disabled=false;return}
+    q.status=st;
     toast(act==='approve'?'Approved. Hand over on '+(q.date?fmt(q.date):'the agreed day'):'Request declined');render();
   }
 });
@@ -535,8 +499,9 @@ document.addEventListener('change',e=>{
 
 document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey))analyse()});
 
-document.addEventListener('submit',e=>{
+document.addEventListener('submit',async e=>{
   if(e.target.id!=='addform')return;e.preventDefault();
+  if(!sb||!state.uid)return;
   const v=id=>$('#'+id).value.trim();
   const name=v('an'),type=v('at'),loc=v('al'),from=v('af'),to=v('ato'),qty=Number(v('aq'));
   state.draft={name,type,qty:v('aq'),loc,from,to};
@@ -553,71 +518,152 @@ document.addEventListener('submit',e=>{
     return union>0&&inter/union>=0.4;
   });
   if(dups.length&&!state.pendingDup){state.pendingDup=dups;render();return}
-  const nr={id:newId('r'),name,type,qty,dept:state.user,loc,from,to,demand:0,by:state.email};
-  if(DB)DB.doc('resources/'+nr.id).set(nr).catch(saveErr);
-  else{state.resources.push(nr);persistLocal()}
+  const btn=$('#add-btn');if(btn){btn.disabled=true;btn.textContent='Saving…'}
+  const {data,error}=await sb.from('resources').insert({
+    name,type,qty,dept:state.user,loc,avail_from:from,avail_to:to,demand:0,owner_id:state.uid
+  }).select().single();
+  if(error){
+    toast('Could not add resource: '+error.message);
+    if(btn){btn.disabled=false;btn.textContent=state.pendingDup?'Add anyway':'Add to catalogue'}
+    return;
+  }
+  const mapped=mapResource(data);
+  if(!state.resources.some(x=>x.id===mapped.id))state.resources.push(mapped);
   state.pendingDup=null;state.draft=emptyDraft();
   toast('Added to the shared catalogue');state.tab='catalogue';render();
 });
 
 $('#ld').innerHTML=DEPTS.map(d=>`<option>${esc(d)}</option>`).join('');
 
-/* ---------- email + OTP sign-in (demo: OTP shown on screen) ---------- */
-const auth={otp:'',exp:0,tries:0,email:'',dept:'',timer:null};
+/* ---------- Supabase Email OTP authentication ---------- */
+const auth={email:'',dept:'',timer:null};
 function startCooldown(){
-  let s=30;const b=$('#resend');b.disabled=true;clearInterval(auth.timer);
+  let s=60;const b=$('#resend');b.disabled=true;clearInterval(auth.timer);
   const tick=()=>{b.textContent=s>0?'Resend OTP in '+s+'s':'Resend OTP';if(s<=0){b.disabled=false;clearInterval(auth.timer)}s--};tick();auth.timer=setInterval(tick,1000);
 }
-function sendOtp(){
-  auth.otp=String(Math.floor(100000+Math.random()*900000));auth.exp=Date.now()+5*60e3;auth.tries=0;
-  $('#demo').textContent=auth.otp;$('#sentTo').textContent=auth.email;$('#lo').value='';$('#e2').textContent='';startCooldown();
+async function requestEmailOtp(email){
+  if(!sb)return {error:{message:'Supabase client failed to load. Check internet connection.'}};
+  return await sb.auth.signInWithOtp({
+    email,
+    options:{
+      shouldCreateUser:true,
+      emailRedirectTo:window.location.origin+window.location.pathname
+    }
+  });
 }
-$('#f1').addEventListener('submit',e=>{
-  e.preventDefault();const email=$('#le').value.trim().toLowerCase();
+
+$('#f1').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('#le').value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('#e1').textContent='Enter a valid email address, like name@college.edu.';return}
-  $('#e1').textContent='';auth.email=email;auth.dept=$('#ld').value;sendOtp();
-  $('#f1').hidden=true;$('#f2').hidden=false;$('#lede').textContent='Check your email for the code. It is valid for 5 minutes.';$('#lo').focus();
+  $('#e1').textContent='';
+  const btn=$('#sendOtpBtn');btn.disabled=true;btn.textContent='Sending OTP…';
+  auth.email=email;auth.dept=$('#ld').value;
+  try{localStorage.setItem(PENDING_DEPT_KEY,auth.dept)}catch(_){}
+  const {error}=await requestEmailOtp(email);
+  btn.disabled=false;btn.textContent='Send OTP';
+  if(error){$('#e1').textContent=error.message;return}
+  $('#sentTo').textContent=auth.email;$('#lo').value='';$('#e2').textContent='';
+  startCooldown();
+  $('#f1').hidden=true;$('#f2').hidden=false;
+  $('#lede').textContent='Check your email inbox for the verification code.';
+  $('#lo').focus();
 });
-$('#resend').addEventListener('click',()=>{sendOtp();toast('New OTP sent')});
+
+$('#resend').addEventListener('click',async ()=>{
+  const b=$('#resend');b.disabled=true;b.textContent='Sending…';
+  const {error}=await requestEmailOtp(auth.email);
+  if(error){$('#e2').textContent=error.message;b.disabled=false;b.textContent='Resend OTP';return}
+  startCooldown();toast('New OTP sent to '+auth.email);
+});
+
 $('#change').addEventListener('click',()=>{
   clearInterval(auth.timer);
-  $('#f2').hidden=true;$('#f1').hidden=false;$('#lede').textContent='Use your college email. We send a 6-digit one-time code to confirm it is you.';$('#le').focus();
-});
-$('#lo').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
-$('#f2').addEventListener('submit',e=>{
-  e.preventDefault();const err=$('#e2'),v=$('#lo').value;
-  if(Date.now()>auth.exp){err.textContent='This OTP has expired. Use Resend OTP.';return}
-  if(auth.tries>=3){err.textContent='Too many wrong attempts. Use Resend OTP for a new code.';return}
-  if(v.length<6){err.textContent='Enter all 6 digits.';return}
-  if(v!==auth.otp){auth.tries++;err.textContent=auth.tries>=3?'Too many wrong attempts. Use Resend OTP for a new code.':'Wrong OTP. '+(3-auth.tries)+' attempt'+(3-auth.tries===1?'':'s')+' left.';return}
-  clearInterval(auth.timer);state.user=auth.dept;state.email=auth.email;
-  try{localStorage.setItem(SK,JSON.stringify({email:auth.email,dept:auth.dept}))}catch(_){}
-  enterApp();
-});
-$('#signout').addEventListener('click',()=>{
-  clearInterval(auth.timer);
-  try{localStorage.removeItem(SK)}catch(_){}
-  state.query='';state.result=null;state.sent=new Set();state.pendingDup=null;
-  state.filter={q:'',dept:'',type:''};state.draft=emptyDraft();state.tab='find';
-  $('#login').hidden=false;$('#tabs').hidden=true;$('#main').hidden=true;$('#who').hidden=true;
-  $('#f2').hidden=true;$('#f1').hidden=false;$('#le').value='';$('#lede').textContent='Use your college email. We send a 6-digit one-time code to confirm it is you.';toast('Signed out');
-});
-$('#resetData').addEventListener('click',()=>{
-  if(DB)return;
-  try{localStorage.removeItem(LS_RES);localStorage.removeItem(LS_REQ)}catch(_){}
-  state.resources=defaultResources();state.requests=defaultRequests();
-  state.sent=new Set();state.result=null;state.pendingDup=null;
-  persistLocal();toast('Demo data reset');if(!$('#main').hidden)render();
+  $('#f2').hidden=true;$('#f1').hidden=false;
+  $('#lede').textContent='Use your email address. We will send a verification code directly to your inbox.';
+  $('#le').focus();
 });
 
-function enterApp(){
-  state.query='';state.result=null;
-  $('#login').hidden=true;$('#tabs').hidden=false;$('#main').hidden=false;$('#who').hidden=false;
-  $('#whoTxt').textContent=state.email+' · '+state.user;$('#whoTxt').title=state.email;
-  toast('Signed in as '+state.user);render();
+$('#lo').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,8)});
+
+$('#f2').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const err=$('#e2'),v=$('#lo').value.trim();
+  if(v.length<6){err.textContent='Enter the verification code from your email.';return}
+  if(!sb){err.textContent='Supabase client unavailable.';return}
+  err.textContent='';
+  const btn=$('#verifyBtn');btn.disabled=true;btn.textContent='Verifying…';
+  const {data,error}=await sb.auth.verifyOtp({email:auth.email,token:v,type:'email'});
+  btn.disabled=false;btn.textContent='Verify and sign in';
+  if(error){err.textContent=error.message;return}
+  clearInterval(auth.timer);
+  if(data&&data.session){await onSignedIn(data.session,auth.dept)}
+});
+
+$('#signout').addEventListener('click',async ()=>{
+  clearInterval(auth.timer);
+  if(rtChannel&&sb){try{await sb.removeChannel(rtChannel)}catch(_){}}
+  rtChannel=null;
+  if(sb){try{await sb.auth.signOut()}catch(_){}}
+  try{localStorage.removeItem(PENDING_DEPT_KEY)}catch(_){}
+  state.uid=null;state.email='';state.query='';state.result=null;state.sent=new Set();
+  state.pendingDup=null;state.filter={q:'',dept:'',type:''};state.draft=emptyDraft();state.tab='find';
+  state.resources=[];state.requests=[];
+  $('#login').hidden=false;$('#tabs').hidden=true;$('#main').hidden=true;$('#who').hidden=true;
+  $('#f2').hidden=true;$('#f1').hidden=false;$('#le').value='';
+  $('#lede').textContent='Use your email address. We will send a verification code directly to your inbox.';
+  $('#sync').textContent='Sign in with email OTP to view and share live campus resources.';
+  toast('Signed out');
+});
+
+async function loadData(){
+  if(!sb||!state.uid)return;
+  const [resQ,reqQ]=await Promise.all([
+    sb.from('resources').select('*').order('created_at',{ascending:true}),
+    sb.from('requests').select('*').order('created_at',{ascending:false})
+  ]);
+  if(!resQ.error&&resQ.data)state.resources=resQ.data.map(mapResource);
+  if(!reqQ.error&&reqQ.data)state.requests=reqQ.data.map(mapRequest);
 }
 
-/* ---------- auto-save: shared db or local browser storage ---------- */
+function subscribeRealtime(){
+  if(!sb||rtChannel)return;
+  rtChannel=sb.channel('campusshare-live')
+    .on('postgres_changes',{event:'*',schema:'public',table:'resources'},async ()=>{await loadData();refresh()})
+    .on('postgres_changes',{event:'*',schema:'public',table:'requests'},async ()=>{await loadData();refresh()})
+    .subscribe();
+}
+
+let enteringUid=null;
+async function onSignedIn(session,explicitDept){
+  const user=session&&session.user;
+  if(!user||enteringUid===user.id||state.uid===user.id)return;
+  enteringUid=user.id;
+  try{
+    let dept=explicitDept;
+    if(!dept){
+      try{dept=localStorage.getItem(PENDING_DEPT_KEY)||''}catch(_){}
+    }
+    const {data:prof}=await sb.from('profiles').select('dept').eq('id',user.id).maybeSingle();
+    if(!dept||!DEPTS.includes(dept))dept=(prof&&DEPTS.includes(prof.dept))?prof.dept:DEPTS[0];
+    await sb.from('profiles').upsert({
+      id:user.id,email:user.email||'',dept,updated_at:new Date().toISOString()
+    },{onConflict:'id'});
+    try{localStorage.removeItem(PENDING_DEPT_KEY)}catch(_){}
+    state.uid=user.id;state.email=user.email||'';state.user=dept;
+    state.query='';state.result=null;
+    await loadData();
+    subscribeRealtime();
+    $('#login').hidden=true;$('#tabs').hidden=false;$('#main').hidden=false;$('#who').hidden=false;
+    $('#whoTxt').textContent=state.email+' · '+state.user;$('#whoTxt').title=state.email;
+    $('#sync').textContent='Connected to Supabase · live shared database across all devices.';
+    toast('Signed in as '+state.user);render();
+  }finally{
+    enteringUid=null;
+  }
+}
+
+/* ---------- live refresh ---------- */
 function refresh(){
   if($('#main').hidden)return;
   const a=document.activeElement;
@@ -627,32 +673,24 @@ function refresh(){
 }
 document.addEventListener('focusout',()=>{if(state.dirty){state.dirty=false;setTimeout(refresh,0)}});
 
-async function connectDb(){
-  let db=null;
-  try{db=window.claude&&await window.claude.use('db')}catch(_){db=null}
-  const sync=$('#sync');
-  if(!db){
-    loadLocal();
-    sync.textContent='Saved locally in your browser.';
-    $('#resetData').hidden=false;
-    if(!$('#main').hidden)render();
+document.documentElement.setAttribute('data-pal','purple');
+(async function init(){
+  if(!sb){
+    $('#sync').textContent='Could not load Supabase client.';
     return;
   }
-  const got={r:false,q:false};
-  const wait=setTimeout(()=>{sync.textContent='Saved data cannot be reached yet. Showing sample data.'},10000);
-  const sub=(col,key,apply)=>db.collection(col).onSnapshot(s=>{
-    if(s.metadata.fromCache&&s.empty)return;
-    DB=db;apply(s.docs.map(d=>d.data()));got[key]=true;
-    if(got.r&&got.q){clearTimeout(wait);sync.textContent='Auto-save on. Changes are stored and shared with everyone who opens this page.'}
-    refresh();
-  },()=>{sync.textContent='Saved data is unavailable right now.'});
-  sub('resources','r',a=>{state.resources=a});
-  sub('requests','q',a=>{state.requests=a});
-}
-
-document.documentElement.setAttribute('data-pal','purple');
-try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&s.email&&DEPTS.includes(s.dept)){state.user=s.dept;state.email=s.email;enterApp()}}catch(_){}
-connectDb();
+  sb.auth.onAuthStateChange(async (event,session)=>{
+    if(session&&(event==='SIGNED_IN'||event==='TOKEN_REFRESHED')){
+      await onSignedIn(session);
+    }
+  });
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){
+    await onSignedIn(session);
+  }else{
+    $('#sync').textContent='Sign in with email OTP to view and share live campus resources.';
+  }
+})();
 </script>
 </body>
 </html>
